@@ -1,0 +1,26 @@
+name: Offline tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check business rules, voice mocks and experiment controls
+        run: python -B -m unittest -q
+      - name: Replay synthetic dialogue probes
+        run: python -B evaluate_dialogue.py
+      - name: Run the offline demonstration
+        run: python -B demo.py

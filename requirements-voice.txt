@@ -1,0 +1,7 @@
+# Optional dependencies for the legacy SDK console (main_voice.py).
+# No installation is required for text, tests or the standard Windows console.
+elevenlabs
+numpy
+scipy
+SoundCard
+soundfile

@@ -1,0 +1,3 @@
+# Optional only for local_voice.py --whisper and --compare
+faster-whisper
+numpy
